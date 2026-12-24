@@ -14,7 +14,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #1a472a 0%, #2d5a3f 100%);
+            background: #1a472a;
             font-family: 'Georgia', serif;
         }
         .sobre {
@@ -24,7 +24,6 @@
             position: relative;
             cursor: pointer;
             border-radius: 0 0 15px 15px;
-            transition: transform 0.8s ease-in-out;
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
         .solapa {
@@ -32,98 +31,86 @@
             top: 0;
             width: 100%;
             height: 145px;
-            background: linear-gradient(to bottom, #2d5a3f, #1a472a);
+            background: #2d5a3f;
             clip-path: polygon(0 0, 50% 100%, 100% 0);
-            transform-origin: top;
-            transition: transform 0.8s ease-in-out, z-index 0s 0.4s;
+            transform-origin: top center;
+            transition: transform 0.8s ease-in-out;
             z-index: 3;
         }
         .adorno {
             position: absolute;
-            top: 18px;
+            top: 50px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 28px;
+            font-size: 24px;
             z-index: 4;
-            transition: z-index 0s 0.4s;
+            transition: opacity 0.5s;
         }
         .tarjeta {
             position: absolute;
-            bottom: 10px;
+            bottom: 15px;
             left: 50%;
-            transform: translateX(-50%) translateY(0);
-            width: 360px;
-            height: 215px;
-            background: linear-gradient(to bottom, #fffdf5, #f9f0dc);
-            border-radius: 10px;
+            transform: translateX(-50%);
+            width: 350px;
+            height: 200px;
+            background: #fffdf5;
+            border-radius: 8px;
             text-align: center;
-            padding: 22px 25px 25px 25px;
-            transition: transform 0.8s ease-in-out;
-            z-index: 1;
-            box-shadow: inset 0 0 20px rgba(26, 71, 42, 0.15);
+            padding: 25px;
             border: 2px solid #d4af37;
-            overflow: hidden;
-        }
-        .sobre.abierto .solapa {
-            transform: rotateX(180deg);
-            z-index: 1;
-        }
-        .sobre.abierto .adorno {
-            z-index: 1;
-        }
-        .sobre.abierto .tarjeta {
-            transform: translateX(-50%) translateY(-195px);
-            z-index: 5;
+            z-index: 2;
+            transition: transform 0.8s ease-in-out;
         }
         h1 {
             color: #b30000;
-            font-size: 24px;
-            margin-bottom: 8px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            font-size: 26px;
+            margin-bottom: 5px;
         }
         h2 {
             color: #1a472a;
-            font-size: 21px;
-            margin-bottom: 6px;
+            font-size: 22px;
+            margin-bottom: 5px;
         }
         .subtitulo {
-            color: #555;
+            color: #666;
             font-size: 15px;
-            margin-bottom: 12px;
-            text-align: center;
-        }
-        .decoracion {
-            color: #d4af37;
-            font-size: 18px;
-            margin: 6px 0;
+            margin-bottom: 15px;
         }
         .mensaje {
             color: #333;
-            font-size: 14px;
-            line-height: 1.5;
-            text-align: center;
+            font-size: 16px;
+            line-height: 1.6;
         }
         .instruccion {
             position: absolute;
-            bottom: -45px;
+            bottom: -40px;
             left: 50%;
             transform: translateX(-50%);
             color: white;
-            font-size: 13px;
-            opacity: 0.9;
-            white-space: nowrap;
+            font-size: 14px;
+        }
+        /* Estado abierto */
+        .sobre.abierto .solapa {
+            transform: rotateX(180deg);
+            background: #1a472a;
+        }
+        .sobre.abierto .adorno {
+            opacity: 0;
+        }
+        .sobre.abierto .tarjeta {
+            transform: translateX(-50%) translateY(-160px);
+            z-index: 5;
         }
     </style>
 </head>
 <body>
     <div class="sobre" onclick="this.classList.toggle('abierto')">
-        <div class="adorno">🎀</div>
         <div class="solapa"></div>
+        <div class="adorno">🎀</div>
         <div class="tarjeta">
             <h1>✨ Feliz Navidad ✨</h1>
-            <div class="decoracion">❄️ 🎄 ❄️</div>
             <h2>NARANJA PUKYU</h2>
-            <p class="subtitulo">Caja Comunal</point>
+            <p class="subtitulo">Caja Comunal</p>
             <p class="mensaje">
                 Que esta Navidad traiga paz,<br>
                 unidad y abundancia para todos.<br>
