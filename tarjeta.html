@@ -13,12 +13,15 @@
       --verde-profundo: #082311;
       --rojo-navidad: #a61c1c;
       --crema: #fbf5ea;
-      --sobre-interior: #dfd1b8;
-      --sobre-frente: #f2e8d5;
-      --sobre-solapa: #f7efe0;
       --dorado: #d4af37;
       --dorado-claro: #f3dc8d;
       --texto: #233026;
+
+      /* Colores del sobre exactos a tu imagen */
+      --sobre-arriba: #f8f3ea;
+      --sobre-lados: #e4dccd;
+      --sobre-abajo: #f2ebe0;
+      --sobre-fondo: #d9cfbf;
     }
 
     * {
@@ -61,85 +64,3 @@
 
     @keyframes fall {
       to {
-        transform: translateY(108vh) rotate(360deg);
-      }
-    }
-
-    .scene {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-    }
-
-    /* Contenedor del sobre */
-    .envelope-wrapper {
-      position: relative;
-      width: 100%;
-      height: 290px;
-      cursor: pointer;
-      perspective: 1200px;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    /* Parte trasera del sobre */
-    .envelope-back {
-      position: absolute;
-      inset: 0;
-      background: var(--sobre-interior);
-      border-radius: 16px;
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
-      z-index: 1;
-    }
-
-    /* Tarjeta dentro del sobre */
-    .letter-card {
-      position: absolute;
-      left: 5%;
-      right: 5%;
-      bottom: 14px;
-      height: 262px;
-      background: var(--crema);
-      border: 2px solid var(--dorado);
-      border-radius: 14px;
-      padding: 20px 18px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-      z-index: 2;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
-    }
-
-    .letter-card::before {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      border-radius: 9px;
-      pointer-events: none;
-    }
-
-    .sparkles {
-      font-size: 0.95rem;
-      letter-spacing: 5px;
-      color: var(--dorado);
-    }
-
-    .letter-card h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.5rem, 5vw, 1.9rem);
-      color: var(--rojo-navidad);
-      margin: 4px 0 6px;
-    }
-
-    .org-name {
-      font-family: 'Cinzel', serif;
-      font-size: 1.05rem;
-      font
