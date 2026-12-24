@@ -13,6 +13,9 @@
       --verde-profundo: #082311;
       --rojo-navidad: #a61c1c;
       --crema: #fbf5ea;
+      --sobre-fondo: #e8dcc6;
+      --sobre-solapa: #f3ead8;
+      --sobre-lateral: #efe4cf;
       --dorado: #d4af37;
       --dorado-claro: #f3dc8d;
       --texto: #233026;
@@ -66,228 +69,41 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 22px;
+      margin-top: 120px; /* Espacio para que la tarjeta salga hacia arriba */
     }
 
-    /* Contenedor de la tarjeta */
-    .card-wrapper {
-      width: 100%;
-      perspective: 1200px;
-      cursor: pointer;
-    }
-
-    .envelope {
+    /* Contenedor del sobre */
+    .envelope-wrapper {
       position: relative;
       width: 100%;
-      min-height: 360px;
-      background: var(--crema);
-      border-radius: 18px;
-      border: 2px solid var(--dorado);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
-      padding: 28px 24px 32px;
-      overflow: hidden;
-      transition: transform 0.35s ease;
+      height: 280px;
+      cursor: pointer;
+      perspective: 1000px;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .card-wrapper:hover .envelope {
-      transform: translateY(-4px);
-    }
-
-    /* Marco decorativo interior */
-    .envelope::before {
-      content: "";
+    /* Fondo interior del sobre */
+    .envelope-back {
       position: absolute;
-      inset: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      border-radius: 12px;
-      pointer-events: none;
+      inset: 0;
+      background: var(--sobre-fondo);
+      border-radius: 14px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+      z-index: 1;
     }
 
-    .header-badge {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .sparkles {
-      font-size: 1.15rem;
-      letter-spacing: 6px;
-      color: var(--dorado);
-    }
-
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.8rem, 6vw, 2.35rem);
-      color: var(--rojo-navidad);
-      margin: 4px 0 8px;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
-    }
-
-    .org-name {
-      font-family: 'Cinzel', serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: var(--verde-oscuro);
-    }
-
-    .org-sub {
-      font-size: 0.95rem;
-      color: #5c665e;
-      margin-top: 2px;
-    }
-
-    .divider {
-      width: 120px;
-      height: 2px;
-      margin: 16px auto;
-      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
-      position: relative;
-    }
-
-    /* Mensaje oculto / desplegable */
-    .message-panel {
-      max-height: 0;
-      opacity: 0;
-      transform: translateY(14px);
-      transition: max-height 0.65s ease, opacity 0.5s ease, transform 0.5s ease;
-      text-align: center;
-      color: var(--texto);
-    }
-
-    .envelope.open .message-panel {
-      max-height: 360px;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .message-panel p {
-      font-size: 1.05rem;
-      line-height: 1.65;
-      margin-bottom: 14px;
-    }
-
-    .closing {
-      font-weight: 600;
-      color: var(--rojo-navidad);
-      font-size: 1.1rem;
-    }
-
-    .hint {
-      font-size: 0.98rem;
-      color: var(--dorado-claro);
-      text-align: center;
-      transition: opacity 0.3s ease;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    button {
-      font-family: 'Lora', serif;
-      background: linear-gradient(135deg, var(--dorado-claro), var(--dorado));
-      color: var(--verde-profundo);
-      border: none;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    button:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.05);
-    }
-
-    @media print {
-      body {
-        background: var(--crema);
-      }
-      .snow, .actions, .hint {
-        display: none;
-      }
-      .message-panel {
-        max-height: none;
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="snow" id="snow"></div>
-
-  <main class="scene">
-    <div class="card-wrapper" onclick="toggleCard()" role="button" tabindex="0" aria-label="Abrir tarjeta de Navidad">
-      <section class="envelope" id="card">
-        <div class="header-badge">
-          <div class="sparkles">✦ 🎄 ✦</div>
-          <h1>¡Feliz Navidad!</h1>
-          <div class="org-name">NARANJA PUKYU</div>
-          <div class="org-sub">Caja Comunal</div>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="message-panel">
-          <p>
-            Que esta Navidad traiga paz, unidad, prosperidad y abundancia para todos los hogares de nuestra comunidad.
-          </p>
-          <p class="closing">🎅 ¡Felices Fiestas y próspero Año Nuevo! 🎁</p>
-        </div>
-      </section>
-    </div>
-
-    <div class="hint" id="hint">👆 Haz clic en la tarjeta para abrir el mensaje</div>
-
-    <div class="actions">
-      <button type="button" onclick="toggleCard()">Abrir / Cerrar</button>
-      <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
-    </div>
-  </main>
-
-  <script>
-    const card = document.getElementById('card');
-    const hint = document.getElementById('hint');
-    const wrapper = document.querySelector('.card-wrapper');
-
-    function toggleCard() {
-      const isOpen = card.classList.toggle('open');
-      hint.textContent = isOpen
-        ? '✨ Haz clic nuevamente para cerrar'
-        : '👆 Haz clic en la tarjeta para abrir el mensaje';
-    }
-
-    wrapper.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleCard();
-      }
-    });
-
-    // Generar copos de nieve
-    const snow = document.getElementById('snow');
-    const count = 28;
-    for (let i = 0; i < count; i++) {
-      const flake = document.createElement('div');
-      flake.className = 'flake';
-      flake.textContent = '❄';
-      flake.style.left = Math.random() * 100 + 'vw';
-      flake.style.animationDuration = (6 + Math.random() * 7) + 's';
-      flake.style.animationDelay = (-Math.random() * 10) + 's';
-      flake.style.fontSize = (10 + Math.random() * 12) + 'px';
-      snow.appendChild(flake);
-    }
-  </script>
-</body>
-</html>
+    /* Tarjeta que sale del sobre */
+    .letter-card {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 12px;
+      height: 256px;
+      background: var(--crema);
+      border: 2px solid var(--dorado);
+      border-radius: 
