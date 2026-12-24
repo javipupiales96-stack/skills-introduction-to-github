@@ -3,19 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>¡Feliz Navidad! - Naranja Pukyu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <title>Feliz Navidad - Caja Comunal Naranja Pukyu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --verde-oscuro: #0f3b1e;
-      --verde-profundo: #082311;
+      --verde-profundo: #071f0f;
       --rojo-navidad: #a61c1c;
+      --rojo-brillante: #d12c2c;
       --crema: #fbf5ea;
       --dorado: #d4af37;
-      --dorado-claro: #f3dc8d;
+      --dorado-claro: #f4df94;
       --texto: #233026;
+
+      /* Paleta del sobre en 4 triángulos crema/beige */
+      --sobre-arriba: #f8f3ea;
+      --sobre-lados: #e4dccd;
+      --sobre-abajo: #f2ebe0;
+      --sobre-fondo: #d6cbb9;
     }
 
     * {
@@ -27,28 +34,27 @@
     body {
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle at top, #18522b 0%, var(--verde-oscuro) 55%, var(--verde-profundo) 100%);
       font-family: 'Lora', Georgia, serif;
       color: var(--crema);
-      overflow-x: hidden;
+      overflow: hidden;
       padding: 24px 16px;
+      position: relative;
     }
 
-    /* Copos de nieve */
+    /* Nieve suave */
     .snow {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      overflow: hidden;
       z-index: 0;
     }
 
     .flake {
       position: absolute;
-      top: -12px;
+      top: -16px;
       color: rgba(255, 255, 255, 0.78);
       animation: fall linear infinite;
       user-select: none;
@@ -56,10 +62,11 @@
 
     @keyframes fall {
       to {
-        transform: translateY(108vh) rotate(360deg);
+        transform: translateY(110vh) rotate(360deg);
       }
     }
 
+    /* Escena centrada y adaptable */
     .scene {
       position: relative;
       z-index: 1;
@@ -67,14 +74,307 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
-      transition: transform 0.6s ease;
+      gap: 20px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .scene.open {
-      transform: translateY(110px);
+    /* Baja suavemente la escena al abrir para que la tarjeta nunca se recorte */
+    .scene.is-open {
+      transform: translateY(clamp(85px, 14vh, 130px));
     }
 
     .envelope {
       position: relative;
-      width: 100
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 330px;
+      cursor: pointer;
+      perspective: 1200px;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Fondo interior del sobre */
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: var(--sobre-fondo);
+      border-radius: 8px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    /* Tarjeta navideña interior */
+    .card {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 5%;
+      height: 88%;
+      background: var(--crema);
+      border: 2px solid var(--dorado);
+      border-radius: 10px;
+      padding: 18px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      z-index: 2;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 7px;
+      pointer-events: none;
+    }
+
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 4px;
+    }
+
+    .card h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 5vw, 1.85rem);
+      color: var(--rojo-navidad);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .org {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.95rem, 3.4vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--verde-oscuro);
+      margin-bottom: 2px;
+    }
+
+    .sub {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(0.76rem, 2.5vw, 0.88rem);
+      color: #5c665e;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    .divider {
+      width: 96px;
+      height: 1.5px;
+      margin: 4px auto 10px;
+      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+    }
+
+    .card p {
+      font-size: clamp(0.78rem, 2.7vw, 0.9rem);
+      line-height: 1.48;
+      color: var(--texto);
+      max-width: 38ch;
+      margin-bottom: 0;
+    }
+
+    .org {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.88rem, 3.2vw, 1.05rem);
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--verde-oscuro);
+      margin-bottom: 6px;
+    }
+
+    .divider {
+      width: 96px;
+      height: 1.5px;
+      margin: 4px auto 8px;
+      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+    }
+
+    .card p {
+      font-size: clamp(0.84rem, 3vw, 0.96rem);
+      line-height: 1.48;
+      color: var(--texto);
+      max-width: 36ch;
+      margin-bottom: 8px;
+    }
+
+    .closing {
+      font-weight: 600;
+      color: var(--rojo-navidad);
+      margin-bottom: 0 !important;
+    }
+
+    /* Triángulos laterales e inferior del sobre */
+    .env-front-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 8px;
+      transition: opacity 0.35s ease;
+    }
+
+    /* Solapa superior del sobre */
+    .env-flap-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      z-index: 4;
+      pointer-events: none;
+      transform-origin: top center;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    /* Sello navideño rojo y dorado (sin logo azul) */
+    .seal {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, var(--rojo-brillante) 0%, var(--rojo-navidad) 65%, #680d0d 100%);
+      border: 2.5px solid var(--dorado-claro);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.3s ease;
+    }
+
+    .seal svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    /* Estado abierto: solapa sube, sello desaparece y la tarjeta pasa al frente */
+    .envelope.open .env-flap-svg {
+      transform: translateY(-92%) scaleY(0.84);
+      opacity: 0.25;
+      z-index: 1;
+    }
+
+    .envelope.open .seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.45);
+    }
+
+    .envelope.open .card {
+      transform: translateY(-84%) scale(1.03);
+      transition-delay: 0.2s;
+      z-index: 6;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .hint {
+      font-size: 0.98rem;
+      color: var(--dorado-claro);
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <main class="scene" id="scene">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Tocar el sobre para abrir o guardar el saludo navideño">
+      <div class="env-back"></div>
+
+      <article class="card">
+        <!-- Estrella navideña SVG -->
+        <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#d4af37" d="M24 3 L29.5 16.5 L44 17.7 L33 27.2 L36.3 41.5 L24 33.9 L11.7 41.5 L15 27.2 L4 17.7 L18.5 16.5 Z" />
+          <circle cx="24" cy="24" r="3" fill="#a61c1c" />
+        </svg>
+
+        <h1>¡Feliz Navidad!</h1>
+        <div class="org">NARANJA PUKYU</div>
+        <div class="sub">Caja Comunal</div>
+        <div class="divider"></div>
+        <p>
+          Queridos socios, les deseamos una Navidad llena de paz, unión y alegría junto a sus familias. Gracias por su confianza y compromiso durante este año. ¡Felices fiestas y un próspero Año Nuevo!
+        </p>
+      </article>
+
+      <!-- 3 triángulos inferiores/laterales del sobre -->
+      <svg class="env-front-svg" viewBox="0 0 460 345" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,0 230,192 0,345" fill="#e4dccd" />
+        <polygon points="460,0 230,192 460,345" fill="#e4dccd" />
+        <polygon points="0,345 230,168 460,345" fill="#f2ebe0" />
+      </svg>
+
+      <!-- Solapa superior del sobre -->
+      <svg class="env-flap-svg" viewBox="0 0 460 214" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,0 460,0 230,206" fill="#f8f3ea" />
+      </svg>
+
+      <!-- Sello navideño rojo y dorado con árbol y acebo -->
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#f4df94" d="M32 7 L35.2 14.5 L43 15.2 L37 20.4 L38.8 28.2 L32 24 L25.2 28.2 L27 20.4 L21 15.2 L28.8 14.5 Z" />
+          <path fill="#ffffff" d="M32 22 L17 41 L25 41 L14 52 L50 52 L39 41 L47 41 Z" />
+          <rect x="29" y="52" width="6" height="5" rx="1" fill="#f4df94" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="hint" id="hint">Toca el sobre para abrir</div>
+  </main>
+
+  <script>
+    (function () {
+      const scene = document.getElementById('scene');
+      const envelope = document.getElementById('envelope');
+      const hint = document.getElementById('hint');
+      const snow = document.getElementById('snow');
+
+      function toggleEnvelope() {
+        try {
+          const isOpen = envelope.classList.toggle('open');
+          scene.classList.toggle('is-open', isOpen);
+          hint.textContent = isOpen
+            ? 'Toca el sobre nuevamente para guardar'
+            : 'Toca el sobre para abrir';
+        } catch (err) {
+          hint.textContent = 'Toca el sobre para continuar';
+        }
+      }
+
+      envelope.addEventListener('click', toggleEnvelope);
+      envelope.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          toggleEnvelope();
+        }
+      });
+
+      // Copos de nieve suaves
+      const totalFlakes = 28;
+      for (let i = 0; i < totalFlakes; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'flake';
+        flake.textContent = '❄';
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.animationDuration = `${6 + Math.random() * 7}s`;
+        flake.style.animationDelay = `${-Math.random() * 10}s`;
+        flake.style.fontSize = `${10 + Math.random() * 12}px`;
+        snow.appendChild(flake);
+      }
+    })();
+  </script>
+</body>
+</html>
